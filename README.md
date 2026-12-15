@@ -2,7 +2,14 @@
 
 [下载 Windows x64 应用包](https://github.com/zsl8945019/BBDown-Desktop/releases/latest) · [上游 BBDown 1.6.3](https://github.com/nilaoda/BBDown/releases/tag/1.6.3)
 
-本项目是个人学习使用的非官方 Windows 客户端。解压整个发布包后运行 BBDown.Desktop.exe。Windows x64 自包含发布包随附 .NET 8 运行时，自动合并优先使用 Tools/ffmpeg.exe。请保留完整目录结构。程序不启动 BBDown 命令行。
+本项目是基于 BBDown 1.6.3 的非官方 Windows 客户端。下载 Release 中的 **BBDown-Desktop-v1.0.1-win-x64.zip**，完整解压后运行 `BBDown.Desktop.exe`。已包含 .NET 8 桌面运行时。
+
+### 音视频合并
+
+公开版不含 FFmpeg。首次下载前请选择一种方式。
+
+- **合并为 MKV**：从 [FFmpeg 官网下载页](https://ffmpeg.org/download.html) 选择 Windows 构建，将解压得到的 `ffmpeg.exe` 放到程序目录下的 `Tools` 文件夹中。也可以将 FFmpeg 所在目录加入系统 PATH 后重启客户端。
+- **分别保留视频和音频**：在「设置」中取消「使用 FFmpeg 自动合并音视频为 MKV」，点击「保存设置」。若已有任务因缺少 FFmpeg 合并失败，配置好 FFmpeg 后可以点击「继续 / 重试」。
 
 ## 使用
 
@@ -38,7 +45,7 @@ await job.Run();
 
 ## 构建、验证与打包
 
-在 Windows 上安装 .NET 8 SDK 后，在项目根目录执行。源码包不包含 FFmpeg 二进制文件。若需随程序打包 FFmpeg 或运行批量测试，将同版发布包的 Tools/ffmpeg.exe 放在 Desktop/Tools/ffmpeg.exe。开发时也可使用 PATH 中的 ffmpeg.exe。
+在 Windows 上安装 .NET 8 SDK 后，在项目根目录执行。源码包不包含 FFmpeg 二进制文件。批量测试需要自行将 ffmpeg.exe 放在 Desktop/Tools/ffmpeg.exe。合并测试需要在 PATH 中提供 ffmpeg.exe。打包公开版本请确保发布目录和 Desktop/Tools 中均无 FFmpeg 二进制文件。
 
 ```powershell
 $dotnet = 'dotnet'
@@ -52,7 +59,7 @@ $dotnet = 'dotnet'
 & ./Checks/Verify.ps1
 & $dotnet publish Desktop -c Release -r win-x64 --self-contained true -o release
 Copy-Item README.md release
-Compress-Archive -Path release\\* -DestinationPath BBDown-Desktop.zip -Force
+Compress-Archive -Path release/* -DestinationPath BBDown-Desktop.zip -Force
 
 ```
 
@@ -62,4 +69,4 @@ Compress-Archive -Path release\\* -DestinationPath BBDown-Desktop.zip -Force
 
 ## 许可与版权
 
-保留原作者 Copyright (c) 2020 nilaoda 和随包 LICENSE（MIT）。分发副本或实质部分时保留版权及许可声明。随附 Notices 包含 Google.Protobuf 与 QRCoder 的许可。本个人测试包附带本机 GPLv3 版 FFmpeg（构建 g211c88b9d5，2024-08-16），通过独立进程调用。构建参数、GPL 文本及 .NET 通知见 Notices。未附 FFmpeg 及其依赖的完整对应源码，请勿直接对外再分发，发布前应准备与实际构建匹配的源码及构建脚本，核对第三方许可。未附带 aria2c 或 MP4Box。源码许可不授予视频、字幕、封面等作品的使用权。仅用于个人学习研究，请遵守平台条款和内容授权，不绕过访问限制。
+保留原作者 Copyright (c) 2020 nilaoda 和随包 LICENSE（MIT）。分发副本或实质部分时保留版权及许可声明。随附 Notices 包含 Google.Protobuf 与 QRCoder 的许可。公开版不附带 FFmpeg、aria2c 或 MP4Box。FFmpeg 由用户另行安装，程序通过独立进程调用。B 站图标及商标归各自权利人所有，本项目与哔哩哔哩没有官方关联。源码许可不授予视频、字幕、封面等作品的使用权，请遵守平台条款和内容授权。
