@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>WinExe</OutputType><ApplicationIcon>Assets/bilibili.ico</ApplicationIcon><TargetFramework>net8.0-windows</TargetFramework><UseWPF>true</UseWPF><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+<ItemGroup><Resource Include="Assets/bilibili.ico"/><InternalsVisibleTo Include="Checks"/>
+<ProjectReference Include="../BBDown-1.6.3/BBDown.Core/BBDown.Core.csproj"/>
+<PackageReference Include="QRCoder" Version="1.4.3"/>
+<None Include="../BBDown-1.6.3/LICENSE" CopyToOutputDirectory="PreserveNewest"/>
+<None Update="Tools/ffmpeg.exe" CopyToOutputDirectory="PreserveNewest"/><None Update="Notices/*.txt" CopyToOutputDirectory="PreserveNewest"/></ItemGroup></Project>
+
